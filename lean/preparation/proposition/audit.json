@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "门槛可增大到至少 1，且印本的 n>n₀ 可写为自然数条件 n≥n₀+1。Lean 的 N≤n 包含所选门槛自身。",
+      "clause": "eventual-quantifiers",
+      "conclusion": "反过来，对每个 k≥1 取 ε=1/k 的有效门槛并增大为严格递增的 Nₖ。在 Nₖ≤n<Nₖ₊₁ 时令 η(n)=1/k，即得一条趋零指数误差。",
+      "definitions": "取趋零的实函数 η(n) 解释索引指数中的 o(1)。给定 ε，最终有 η(n)≤ε；在 n≥1 时实幂对指数单调。",
+      "dependencies": "推导只用实幂对指数的单调性及自然数门槛的选取。趋零条件不需要素数定理或关于素数间隔的假设。",
+      "hypotheses": "Lean 仅用 0<ε 和 N≤n 作为两层前件。选定 N 后无素数分布、区间内素数存在性或其他算术前提。",
+      "nonvacuity": "任何自然数门槛之后都有无穷多个 n，故选择 N 无法排空待验范围。每个正实数 ε 均须有可用门槛。",
+      "quantifiers": "ε 遍历正实数。N 是可依赖 ε 的自然数。固定 ε 与 N 后，结论须对每个不小于 N 的自然数 n 成立。",
+      "scope_and_credit": "量词展开对应 Bloom 固定索引第 879 题第一问。Erdős 印本第 120 页采用同一最终量词，但附带素数分布假设。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 时区间为空且只容纳空集。n≥1 时允许 1 和 n，始终排除 0。",
+      "clause": "admissible-range",
+      "conclusion": "每个 Lean 见证都在原问的有限候选区间内。任一满足原问区间约束的集合也可以表示为满足此行的有限集。",
+      "definitions": "a 的类型为自然数，1≤a 与 a≤n 合起来恰好表示 a 属于索引的整数集合 {1,…,n}。",
+      "dependencies": "只依赖自然数大小比较和 Finset 成员关系。可行集来自有限区间，普通集合与 Finset 在此可逐个对应。",
+      "hypotheses": "两项是见证 S 自身须满足的条件。若 a 属于 S，就要同时验其正性和上界，不能只验其中一项。",
+      "nonvacuity": "当 n≥1 时单元素集 {1} 满足区间限制。S 取空集也使这条限制成立，最后仍需检验严格下界。",
+      "quantifiers": "在给定的 n 和存在见证 S 之内，Lean 对 S 的每个成员 a 都要求两个不等式。S 可以随 n 和 ε 改变。",
+      "scope_and_credit": "采用固定索引明写的 {1,…,n}，也与中英文稿的正整数上界相合。历史纸本的端点字形差异不影响这条最终命题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "同一个元素与自身的有序对被 a≠b 排除，所以允许大于 1 的成员。空集和单元素集自动满足逐对条件。",
+      "clause": "pairwise-coprimality",
+      "conclusion": "此行精确要求 S 两两互素，等价于每一对不同的成员都没有共同素因子。",
+      "definitions": "Nat.Coprime a b 表示自然数最大公约数为 1。原问的括号记号与两种语言写出的 gcd 等式均表示这一关系。",
+      "dependencies": "此行使用 Mathlib 的自然数互素定义及 Finset 成员关系，与素数求和和实幂的计算相互独立。",
+      "hypotheses": "两项成员条件及 a≠b 都在互素断言之前。逐对检验覆盖逆序，因为自然数的互素关系对称。",
+      "nonvacuity": "例如 n≥4 时，{2,3} 通过而 {2,4} 被排除，说明原问的互素约束确实限制候选集合。",
+      "quantifiers": "a 与 b 独立遍历同一个 S。任一有序对只要两个成员不等，就必须满足互素关系。",
+      "scope_and_credit": "对应 Erdős 第 120 页式（29）前的可行性条件，也符合 Bloom 索引开头定义的 admissible。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 时 G(0)=0，取空集即达到。最大值并列时任选一组达到最大值的集合即可完成正向蕴含。",
+      "clause": "finite-maximum",
+      "conclusion": "若最大和严格超过给定阈值，取达到最大和的集合。若某可行集合严格超过阈值，其和至多为 G(n)，故 G(n) 也严格越过阈值。",
+      "definitions": "G 是有限族内元素和的最大值。Lean 在存在量词后写明可行性与总和阈值，从而用可行见证刻画最大值过线。",
+      "dependencies": "只需有限非空集取最大值及自然数到实数的保序嵌入。无需假设最大化集合唯一或能用简易算法求出。",
+      "hypotheses": "所有候选集合都是 {1,…,n} 的子集，候选族有限。空集是候选成员，因此最大值在该族中可达到。",
+      "nonvacuity": "空集保证最大值有定义。它的和为 0，只在阈值严格为负时能充当该不等式的见证。",
+      "quantifiers": "对每个给定的 ε、门槛后的 n，存在量词只要求一个满足两项可行条件且总和严格过线的 S。",
+      "scope_and_credit": "索引陈列的最大值下标省略了 admissible。其上下文和 Erdős 式（29）的解释明确给出可行族，双语稿已显式写出。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 本身若为素数，其数值不会计入。n=0、1、2 时这个素数和都为 0。",
+      "clause": "prime-sum",
+      "conclusion": "所得自然数和强制转换到实数后，给出 H(n) 的第一项，且保留索引要求的严格端点。",
+      "definitions": "Finset.range n 包含从 0 到 n−1 的自然数。Nat.Prime 过滤后对恒等函数求和，恰是 p<n 的素数和。",
+      "dependencies": "只用 Finset.range、自然数素性谓词与有限和。自然数求和精确，无固定字长溢出或取模。",
+      "hypotheses": "每个求和项同时受 p<n 和 p 为素数限制。p 的正性由 Nat.Prime 自带，0 与 1 都不会进入和式。",
+      "nonvacuity": "例如 n=5 时该和为 2+3=5，刚好排除端点素数 5。n=6 时同一构造将 5 计入。",
+      "quantifiers": "每个 n 各自形成一个有限区间。区间内每个满足 Nat.Prime 的 p 恰计一次，和式累加 p 的数值。",
+      "scope_and_credit": "Bloom 索引取 p<n，论文式（30）及 H 定义取 p≤n。界值相差至多 n，故可用稍小正指数误差吸收其差。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 与 n=1 时没有符合条件的素数。n=4 时恰好计入 2。n=3 时 2²=4，故排除 2。",
+      "clause": "primes-through-square-root",
+      "conclusion": "比较量包含的正是 n 倍的不大于平方根的素数个数。对素数 p 的平方端点，非严格条件 p²≤n 保留 p。",
+      "definitions": "因为 p 与 √n 非负，p≤√n 当且仅当 p²≤n。Finset.card 因此给出 π(√n)，随后乘 n 得比较量第二项。",
+      "dependencies": "等价推导只用非负数平方的单调性及 p≤p²。Lean 侧通过自然数乘法比较和基数得到精确整数。",
+      "hypotheses": "自然数 n 保证平方根的输入非负。对于候选素数，p≥2 与 p²≤n 蕴含 p≤n，因此 range (n+1) 不会漏计。",
+      "nonvacuity": "从 n=4 起至少会计入素数 2，说明计数在可用范围并非恒为零。n=9 时同时计入 2 和 3。",
+      "quantifiers": "对固定 n，计数遍历 0≤p≤n 的自然数，保留所有同时满足素性和 p²≤n 的 p。",
+      "scope_and_credit": "对应 Bloom 第一问的 nπ(n^{1/2})。Erdős 论文第 120 页也使用这一项，平方根的计数端点与首项素数和的端点各有自己的含义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "等号时见证不通过严格比较。n=0 时双方均为零且可通过选 N≥1 越过此点。阈值为负时实数减法保留负值。",
+      "clause": "strict-real-lower-bound",
+      "conclusion": "Lean 的阈值小于见证和与题面的最大和大于阈值同向。经典地，否证要求某个正 ε 在任意大 n 处使所有可行和均小于或等于阈值。",
+      "definitions": "比较量的各项和 S 的元素和先提升到实数，实数中的 Real.rpow 计算 n^{1+ε}，减法也是实数减法。",
+      "dependencies": "依赖 Nat.cast 的保序性、Real.rpow 与有限最大值的见证等价。该比较本身未调用任何素数分布结果。",
+      "hypotheses": "n 为自然数，所以实数底数非负。ε>0 使 1+ε>1。见证同时受成员区间和两两互素两项条件约束。",
+      "nonvacuity": "给定有限个失败的 n 可以提高门槛避开，故一次失败不足以否证。反过来，给定有限个成功见证也无法覆盖所有充分大的 n。",
+      "quantifiers": "每个正 ε 及对应门槛之后的每个自然数 n 都须有一个过线见证。该见证由内层存在量词绑定。",
+      "scope_and_credit": "承载的是 Bloom 第一问的无条件精度。Erdős 与 van Lint 的弱估计和条件性强估计均未给出这一无条件结论。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ce6780852026fcc453c81d1f8d0dbd347ffee9bf60aefe68d8dbb3079a5daaad",
+  "repository": "lean4human/L4H-20261214-065555-B25E-AsymptoticLowerBoundForMaximumCoprimeSum",
+  "reviewer_operation": "site-review-umWC2giCSzthf9EL8ae39AF5Z5lzmmZh7Tnz7GK8ER0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "本席以 Codex（GPT-6）独立核对永久题号 L4H-20261214-065555-B25E-AsymptoticLowerBoundForMaximumCoprimeSum。管理响应和 context 的审核 revision 均为 3。管理发布路径和原稿、目标 URL 一致指向 2bc604b9ee317c4d996fb208152dce8473caa322。目标文件 SHA-256 与 context 相合，管理命题正文加声明外壳与冻结目标逐字相同。管理双语题名、题面、假设和来源也与冻结稿相合。逐字引文取自该稿及该目标。指定 KaTeX 0.19.1 严格渲染英文题面 8 处、假设 11 处，中文题面 8 处、假设 12 处。两处独立展示在双语中的公式和渲染相同。核对了素数求和的严格上端点、根号、严格大于号和带 ε 的指数。\n\n原根资料所给 workers/1109-041 路径不可用。沿逐题实现回执指向的 fixed-inputs.json 定位并核对预检原件的摘要。2026-12-14 固定索引响应第 401 行，#content 紧接 H 定义的第一问原句是 Is it true that\\[G(n) >H(n)-n^{1+o(1)}?\\]。索引最大值显示的下标只写 S⊆{1,…,n}。同段先定义可行性，随后第二问明确说取最大值的可行集合，Er84e 式（29）也明言只遍历可行集合。冻结稿将这项范围写明。若逐字忽略该限制，所有元素都为正时会取全集，改变原问题。https://www.erdosproblems.com/879#content\n\nEr84e 印本第 120 页即 PDF 第 8 页。式（29）定义最大和，式（30）及随后 H 的定义写 p≤n。两版的素数和相差至多 n。若历史可行区间上端排除 n，删去端点 n 会将最大和降低至多 n。因此两版的 H−G 相差至多 2n。用 ε/2 版本并取足够大的 n，使 n^{ε/2}≥2，则 n^{1+ε/2}+2n≤n^{1+ε}。这样在同一假设下可双向吸收端点差并保持严格不等式。末式前原文仍明确要求素数分布假设。Erdős 将式（30）的渐近公式和稍弱的无条件估计归功于他与 J. H. van Lint 的联合工作。另有算法及素因子个数的提问，均独立于所录数值下界。https://users.renyi.hu/~p_erdos/1984-16.pdf#page=8\n\n同版管理引文一指向上述论文页，另一指向固定索引的首问。论文首页印 1983 并记 1983 年收稿，Rényi 所列 1984-16 与 Bloom 的 Er84e 书目均给出 1984 年出版和第 113–121 页，因此保留 origin.sourceYear=1984。第 120 页自引 1983 年第 623 题，第一问无条件表述的最早年份仍待考。Erdős 为历史来源作者，van Lint 的归功限于联合成果，Bloom 为现代索引编者。number-theory、erdos-problems、research-paper 与原始发表背景相符。form 和 targetRegistration.kind 均用 open-question。https://users.renyi.hu/~p_erdos/Erdos.html https://www.erdosproblems.com/bibs/Er84e\n\n已核来源中第一问的无条件证明或否证尚未确认。Er98 的论文书目已由 DOI 核实至第 169–180 页，出版者全文与 PDF 请求均返回 HTTP 202，正文覆盖范围未知。索引论坛指向的固定 Lean 源中，erdos_879.parts.ii_negative 和 erdos_879.parts.ii_false 的结论针对第二问，所给反例参数为 k=3。其范围限于第二问，第一问的解答引文及许可证核对没有适用对象。本站 proved 或 disproved 以同一目标和固定提交的题仓必需 CI 及同一运行编号、同一尝试的证明产物认定。此独立审核依据原文和冻结字节给出源义结论，正式题仓验收另沿同一提交核对。https://doi.org/10.1515/9783110809794.169 https://github.com/KitaKen1/erdos-879-lean/blob/e5356c5579acdfbe488acf72514a19cc332da501/lean4web/Erdos879Lean4Web.lean#L6459",
+  "source_digest": "1884610d6fdcf1f66aaf81176438f77b9aeafa5cc1c25bf963f9a5ee41dc71ba",
+  "target_id": "proposition"
+}

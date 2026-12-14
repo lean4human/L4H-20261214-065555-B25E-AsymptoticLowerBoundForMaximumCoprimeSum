@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is it true that for every real $\\varepsilon>0$ there exists a natural number $N$ such that for every natural number $n\\ge N$,",
+      "id": "eventual-quantifiers",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →\n  ∃ N : ℕ, ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "若集合 $S$ 的每个元素都是不超过 $n$ 的正整数",
+      "id": "admissible-range",
+      "lean_fragment": "(∀ a ∈ S, 1 ≤ a ∧ a ≤ n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "且任意两个不同元素 $a,b\\in S$ 都满足 $\\gcd(a,b)=1$",
+      "id": "pairwise-coprimality",
+      "lean_fragment": "(∀ a ∈ S, ∀ b ∈ S, a ≠ b → Nat.Coprime a b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "G(n)=\\max_{S\\in\\mathcal{A}_n}\\sum_{a\\in S}a,",
+      "id": "finite-maximum",
+      "lean_fragment": "∃ S : Finset ℕ,\n      (∀ a ∈ S, 1 ≤ a ∧ a ≤ n) ∧\n      (∀ a ∈ S, ∀ b ∈ S, a ≠ b → Nat.Coprime a b) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sum in $H(n)$ ranges over primes strictly less than $n$.",
+      "id": "prime-sum",
+      "lean_fragment": "let primeSum : ℕ := ((Finset.range n).filter Nat.Prime).sum (fun p => p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\qquad H(n)=\\sum_{p<n}p+n\\pi(\\sqrt n).",
+      "id": "primes-through-square-root",
+      "lean_fragment": "let rootPrimeCount : ℕ :=\n      ((Finset.range (n + 1)).filter (fun p => Nat.Prime p ∧ p * p ≤ n)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "G(n)>H(n)-n^{1+\\varepsilon}?",
+      "id": "strict-real-lower-bound",
+      "lean_fragment": "(primeSum : ℝ) + (n : ℝ) * (rootPrimeCount : ℝ) -\n        Real.rpow (n : ℝ) (1 + ε) < ((S.sum (fun a => a) : ℕ) : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2bc604b9ee317c4d996fb208152dce8473caa322",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement asks for an admissible finite set whose sum exceeds the proposed threshold at every sufficiently large cutoff. A maximum is attained, so this formulation supports either a proof of the lower bound or a refutation of it.",
+      "credit": "Paul Erdős defined the maximum and credited his work with J. H. van Lint for its asymptotic formula and a weaker unconditional estimate. His paper reports the sharper bound under additional assumptions about prime distribution. T. F. Bloom's index asks for the sharper bound unconditionally.",
+      "motivation": "How close does the largest sum of pairwise coprime integers get to the comparison value built from primes? The question asks for an eventual lower bound with error smaller than a power of the cutoff whose exponent can be chosen arbitrarily close to one from above.",
+      "statement": "For each natural number $n$, let $\\mathcal{A}_n$ be the family of admissible sets for $n$. Define\n$$\nG(n)=\\max_{S\\in\\mathcal{A}_n}\\sum_{a\\in S}a,\n\\qquad H(n)=\\sum_{p<n}p+n\\pi(\\sqrt n).\n$$\nIs it true that for every real $\\varepsilon>0$ there exists a natural number $N$ such that for every natural number $n\\ge N$,\n$$\nG(n)>H(n)-n^{1+\\varepsilon}?\n$$",
+      "title": "Asymptotic lower bound for the maximum sum of pairwise coprime integers"
+    },
+    "zh": {
+      "contribution": "Lean 命题要求对每个充分大的整数上界，都有一个总和严格超过阈值的可行集合。最大值可以达到，因此可直接证明该下界，也可通过任意大整数上界上的失败来否证。",
+      "credit": "Paul Erdős 定义了最大总和，并将渐近公式及较弱的无条件估计归功于他与 J. H. van Lint 的联合工作。论文在素数分布假设下给出较精细的估计，T. F. Bloom 编辑的索引追问无条件情形。",
+      "motivation": "两两互素的正整数集合所能达到的最大总和，能逼近由素数组成的比较量到什么程度？这道题要求误差小于整数上界的一个幂，并允许指数从上方任意逼近一。",
+      "statement": "对每个自然数 $n$，记 $\\mathcal{A}_n$ 为 $n$ 的所有可行集合组成的族。定义\n$$\nG(n)=\\max_{S\\in\\mathcal{A}_n}\\sum_{a\\in S}a,\n\\qquad H(n)=\\sum_{p<n}p+n\\pi(\\sqrt n).\n$$\n是否对每个实数 $\\varepsilon>0$，都存在自然数 $N$，使得每个自然数 $n\\ge N$ 都满足\n$$\nG(n)>H(n)-n^{1+\\varepsilon}?\n$$",
+      "title": "两两互素正整数集合最大总和的渐近下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-065555-B25E-AsymptoticLowerBoundForMaximumCoprimeSum",
+  "review_scope": {
+    "boundary_cases": "成员允许取 n，第一项素数和排除 n，平方根计数包含平方端点。空集可行，最终门槛可跳过 n=0。",
+    "correspondence": {
+      "conclusion": "存在一个总和严格超过 H(n)−n^{1+ε} 的可行见证等价于最大总和严格超过同一实数阈值。",
+      "correspondence": "Finset 给出有限区间内的集合与有限和，p²≤n 给出精确平方根计数。最大值可达到，且趋零指数和逐 ε 的最终陈述可双向推出。",
+      "definitions": "G 取 {1,…,n} 的两两互素子集的元素和最大值。H 是小于 n 的素数和加上 n 乘以不大于 √n 的素数个数。",
+      "hypotheses": "ε 是任意正实数，n 是门槛后的任意自然数。可行见证由正整数端点约束及逐对互素约束给出。",
+      "reviewer": "site-review-umWC2giCSzthf9EL8ae39AF5Z5lzmmZh7Tnz7GK8ER0",
+      "scope": "题目范围是第 879 题的数值下界第一问。第二问关于最大化集合中整数的不同素因子数，论文式（30）附近还询问计算 G 的算法。",
+      "source_statement": "固定索引第 879 题 #content 中 H 定义后的第一问询问 G(n)>H(n)−n^{1+o(1)} 是否成立。冻结双语稿显式写出正 ε 与最终门槛。"
+    },
+    "dependencies": "目标直接使用 Mathlib 的有限集合、素数和互素谓词以及实幂。源义互推使用有限最大值、保序转换与指数单调性。",
+    "domains": "ε 与比较量在实数域。N、n、p、a、b、计数和有限求和在自然数域，可行集合用自然数有限集表示。",
+    "nonvacuity": "可行族有限且含空集，故总和最大值可取得。任何自然数门槛后都有待验 n，严格比较须由相应见证满足。",
+    "preparer": "site-publication-2bc604b9ee317c4d996fb208152dce8473caa322",
+    "reviewer": "site-review-umWC2giCSzthf9EL8ae39AF5Z5lzmmZh7Tnz7GK8ER0",
+    "source_sha256": "1884610d6fdcf1f66aaf81176438f77b9aeafa5cc1c25bf963f9a5ee41dc71ba",
+    "target_digest": "7ebe30296bd89656ce6643a3d95f82fc328161972194af75e0713efb0ac1404d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Erdős Problems no. 879, first question. The underlying inequality appears in conditional form in Paul Erdős’s 1984 paper, p. 120, last display, after equations (29) and (30).",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős defined the maximum and credited his joint work with J. H. van Lint for the asymptotic formula and a weaker unconditional estimate. He reported the sharper estimate under additional assumptions on the distribution of primes. The first question in T. F. Bloom’s index asks for the sharper estimate unconditionally.",
+    "revision": "2bc604b9ee317c4d996fb208152dce8473caa322",
+    "sha256": "1884610d6fdcf1f66aaf81176438f77b9aeafa5cc1c25bf963f9a5ee41dc71ba"
+  },
+  "source_digest": "1884610d6fdcf1f66aaf81176438f77b9aeafa5cc1c25bf963f9a5ee41dc71ba",
+  "sources": {
+    "README.md": {
+      "sha256": "1884610d6fdcf1f66aaf81176438f77b9aeafa5cc1c25bf963f9a5ee41dc71ba"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ ε : ℝ, 0 < ε →\n  ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    let primeSum : ℕ := ((Finset.range n).filter Nat.Prime).sum (fun p => p)\n    let rootPrimeCount : ℕ :=\n      ((Finset.range (n + 1)).filter (fun p => Nat.Prime p ∧ p * p ≤ n)).card\n    ∃ S : Finset ℕ,\n      (∀ a ∈ S, 1 ≤ a ∧ a ≤ n) ∧\n      (∀ a ∈ S, ∀ b ∈ S, a ≠ b → Nat.Coprime a b) ∧\n      (primeSum : ℝ) + (n : ℝ) * (rootPrimeCount : ℝ) -\n        Real.rpow (n : ℝ) (1 + ε) < ((S.sum (fun a => a) : ℕ) : ℝ)\n)\n",
+    "state": "preparing",
+    "target_digest": "7ebe30296bd89656ce6643a3d95f82fc328161972194af75e0713efb0ac1404d"
+  },
+  "target_id": "proposition"
+}
