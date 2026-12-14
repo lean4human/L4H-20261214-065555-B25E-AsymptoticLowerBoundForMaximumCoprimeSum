@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7ebe30296bd89656ce6643a3d95f82fc328161972194af75e0713efb0ac1404d",
-      "source": {
-        "revision": "2bc604b9ee317c4d996fb208152dce8473caa322",
-        "path": "README.md",
-        "sha256": "1884610d6fdcf1f66aaf81176438f77b9aeafa5cc1c25bf963f9a5ee41dc71ba",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Erdős Problems no. 879, first question. The underlying inequality appears in conditional form in Paul Erdős’s 1984 paper, p. 120, last display, after equations (29) and (30).",
-        "prior_credit": "Paul Erdős defined the maximum and credited his joint work with J. H. van Lint for the asymptotic formula and a weaker unconditional estimate. He reported the sharper estimate under additional assumptions on the distribution of primes. The first question in T. F. Bloom’s index asks for the sharper estimate unconditionally."
-      },
       "reading": {
         "en": {
           "statement": "For each natural number $n$, let $\\mathcal{A}_n$ be the family of admissible sets for $n$. Define\n$$\nG(n)=\\max_{S\\in\\mathcal{A}_n}\\sum_{a\\in S}a,\n\\qquad H(n)=\\sum_{p<n}p+n\\pi(\\sqrt n).\n$$\nIs it true that for every real $\\varepsilon>0$ there exists a natural number $N$ such that for every natural number $n\\ge N$,\n$$\nG(n)>H(n)-n^{1+\\varepsilon}?\n$$",
@@ -35,7 +23,43 @@
           "title": "两两互素正整数集合最大总和的渐近下界",
           "value": "该命题明确了最大总和下界所要求的精度，为证明或否证这项无条件估计提供同一个形式化目标。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "成员允许取 n，第一项素数和排除 n，平方根计数包含平方端点。空集可行，最终门槛可跳过 n=0。",
+        "correspondence": {
+          "conclusion": "存在一个总和严格超过 H(n)−n^{1+ε} 的可行见证等价于最大总和严格超过同一实数阈值。",
+          "correspondence": "Finset 给出有限区间内的集合与有限和，p²≤n 给出精确平方根计数。最大值可达到，且趋零指数和逐 ε 的最终陈述可双向推出。",
+          "definitions": "G 取 {1,…,n} 的两两互素子集的元素和最大值。H 是小于 n 的素数和加上 n 乘以不大于 √n 的素数个数。",
+          "hypotheses": "ε 是任意正实数，n 是门槛后的任意自然数。可行见证由正整数端点约束及逐对互素约束给出。",
+          "reviewer": "site-review-umWC2giCSzthf9EL8ae39AF5Z5lzmmZh7Tnz7GK8ER0",
+          "scope": "题目范围是第 879 题的数值下界第一问。第二问关于最大化集合中整数的不同素因子数，论文式（30）附近还询问计算 G 的算法。",
+          "source_statement": "固定索引第 879 题 #content 中 H 定义后的第一问询问 G(n)>H(n)−n^{1+o(1)} 是否成立。冻结双语稿显式写出正 ε 与最终门槛。"
+        },
+        "dependencies": "目标直接使用 Mathlib 的有限集合、素数和互素谓词以及实幂。源义互推使用有限最大值、保序转换与指数单调性。",
+        "domains": "ε 与比较量在实数域。N、n、p、a、b、计数和有限求和在自然数域，可行集合用自然数有限集表示。",
+        "evidence": {
+          "audit_sha256": "7bf8060e308e0f97d3b95212d03b20b811191f01c41c30a8db54b3660bed4e88",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ce6780852026fcc453c81d1f8d0dbd347ffee9bf60aefe68d8dbb3079a5daaad"
+        },
+        "nonvacuity": "可行族有限且含空集，故总和最大值可取得。任何自然数门槛后都有待验 n，严格比较须由相应见证满足。",
+        "preparer": "site-publication-2bc604b9ee317c4d996fb208152dce8473caa322",
+        "reviewer": "site-review-umWC2giCSzthf9EL8ae39AF5Z5lzmmZh7Tnz7GK8ER0",
+        "source_sha256": "1884610d6fdcf1f66aaf81176438f77b9aeafa5cc1c25bf963f9a5ee41dc71ba",
+        "target_digest": "7ebe30296bd89656ce6643a3d95f82fc328161972194af75e0713efb0ac1404d"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Erdős Problems no. 879, first question. The underlying inequality appears in conditional form in Paul Erdős’s 1984 paper, p. 120, last display, after equations (29) and (30).",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős defined the maximum and credited his joint work with J. H. van Lint for the asymptotic formula and a weaker unconditional estimate. He reported the sharper estimate under additional assumptions on the distribution of primes. The first question in T. F. Bloom’s index asks for the sharper estimate unconditionally.",
+        "revision": "2bc604b9ee317c4d996fb208152dce8473caa322",
+        "sha256": "1884610d6fdcf1f66aaf81176438f77b9aeafa5cc1c25bf963f9a5ee41dc71ba"
+      },
+      "state": "ready",
+      "target_digest": "7ebe30296bd89656ce6643a3d95f82fc328161972194af75e0713efb0ac1404d"
     }
   }
 }
